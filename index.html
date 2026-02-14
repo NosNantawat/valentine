@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>My Valentine 💖</title>
+
+<style>
+body {
+    margin: 0;
+    background: pink;
+    font-family: sans-serif;
+    text-align: center;
+    overflow: hidden;
+}
+
+#mainContent {
+    display: none;
+    padding-top: 50px;
+}
+
+img {
+    width: 250px;
+    border-radius: 20px;
+    margin-top: 20px;
+}
+
+button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    background: hotpink;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.heart {
+    position: fixed;
+    bottom: -20px;
+    animation: floatUp 5s linear forwards;
+}
+
+@keyframes floatUp {
+    from {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(-100vh);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="loginBox">
+    <h2>ใส่รหัสวันครบรอบก่อนนะ 💕</h2>
+    <input type="password" id="password">
+    <br><br>
+    <button onclick="checkPassword()">เข้าเลย</button>
+</div>
+
+<div id="mainContent">
+    <h1>Happy Valentine's Day 💖</h1>
+    <p>ขอบคุณที่อยู่ข้างกันนะ</p>
+    <p>รักมากๆเลย 💗</p>
+
+    <img src="photo.jpeg">
+
+    <br><br>
+    <button onclick="toggleMusic()" id="musicBtn">▶️ กดเปิดเพลง</button>
+
+    <audio id="bgm" loop>
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+</div>
+
+<script>
+function checkPassword() {
+    var pass = document.getElementById("password").value;
+    if (pass === "070625") {
+        document.getElementById("loginBox").style.display = "none";
+        document.getElementById("mainContent").style.display = "block";
+        createHearts();
+    } else {
+        alert("รหัสผิดนะ 😜");
+    }
+}
+
+function toggleMusic() {
+    var audio = document.getElementById("bgm");
+    var btn = document.getElementById("musicBtn");
+
+    if (audio.paused) {
+        audio.play();
+        btn.innerText = "⏸️ กดหยุดเพลง";
+    } else {
+        audio.pause();
+        btn.innerText = "▶️ กดเปิดเพลง";
+    }
+}
+
+function createHearts() {
+    setInterval(function() {
+        var heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (Math.random() * 20 + 20) + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(function() {
+            heart.remove();
+        }, 5000);
+    }, 300);
+}
+</script>
+
+</body>
+</html>
